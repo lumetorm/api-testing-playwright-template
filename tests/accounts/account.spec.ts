@@ -41,3 +41,37 @@ test('create an account and deposit 25.50', async ({ request }) => {
   console.log('response body:', responseBodyDeposit)
   expect(responseBodyDeposit.balance).toBe(25.5)
 })
+
+test('should return the account with the requested ID', async ({ request }) => {
+  const response = await request.get('https://shop.tl-academy.ee/api/accounts/1', {
+    headers: { 'X-API-KEY': 'my-api-key' },
+  })
+
+  expect(response.status()).toBe(StatusCodes.OK)
+
+  const responseBody = await response.json()
+  expect(responseBody.id).toBe(1)
+})
+
+test('should not return an account with an invalid API key', async ({ request }) => {
+  const response = await request.get('https://shop.tl-academy.ee/api/accounts/1', {
+    headers: { 'X-API-KEY': 'wrong-key' },
+  })
+
+  expect(response.status()).toBe(StatusCodes.UNAUTHORIZED)
+
+  const responseBody = await response.json()
+  expect(responseBody.error).toBe('Invalid or missing X-API-KEY')
+  expect(responseBody.id).toBeUndefined()
+})
+
+test('should return 404 for a nonexistent account', async ({ request }) => {
+  const response = await request.get('https://shop.tl-academy.ee/api/accounts/999', {
+    headers: { 'X-API-KEY': 'my-api-key' },
+  })
+
+  expect(response.status()).toBe(StatusCodes.NOT_FOUND)
+
+  const responseBody = await response.json()
+  expect(responseBody.error).toBe('Account not found')
+})
