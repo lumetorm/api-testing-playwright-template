@@ -19,7 +19,6 @@ test('get nonexisting product should receive code 404', async ({ request }) => {
   const response = await request.get('https://shop.tl-academy.ee/api/products/99')
 
   const statusCode = response.status()
-
   expect(statusCode).toBe(StatusCodes.NOT_FOUND)
 })
 
