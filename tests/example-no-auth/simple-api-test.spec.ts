@@ -41,7 +41,6 @@ test('post product with correct data should receive code 201', async ({ request 
     data: requestBody,
   })
 
-
   test('fail to create product with invalid price should receive code 400', async ({ request }) => {
     // prepare request body with only mandatory fields
 
@@ -60,7 +59,6 @@ test('post product with correct data should receive code 201', async ({ request 
     console.log('response body:', responseBody)
     expect(statusCode).toBe(StatusCodes.BAD_REQUEST)
   })
-
 
   // parse raw response body to json
   const responseBody = await response.json()
@@ -81,7 +79,6 @@ test('post product with correct mandatory data and quantity should receive code 
 }) => {
   // Prepare request body
   const requestBody = new ProductDto('Kiwi', 'Fruit', 2.39, 25)
-
 
   // Send a POST request to the server
   const response = await request.post('https://shop.tl-academy.ee/api/products', {
