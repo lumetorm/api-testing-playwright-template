@@ -19,13 +19,11 @@ test('get nonexisting product should receive code 404', async ({ request }) => {
   const response = await request.get('https://shop.tl-academy.ee/api/products/99')
 
   const statusCode = response.status()
-
   expect(statusCode).toBe(StatusCodes.NOT_FOUND)
 })
 
 test('get product with invalid id should receive code 400', async ({ request }) => {
   const response = await request.get('https://shop.tl-academy.ee/api/products/abc')
-  const statusCode = response.status()
   expect(response.status()).toBe(StatusCodes.BAD_REQUEST)
 })
 
@@ -105,3 +103,4 @@ test('failed to create product with missing mandatory name should receive code 4
 
   expect(statusCode).toBe(StatusCodes.BAD_REQUEST)
 })
+///
