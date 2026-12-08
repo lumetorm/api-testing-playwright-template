@@ -25,11 +25,8 @@ test('get nonexisting product should receive code 404', async ({ request }) => {
 
 test('get product with invalid id should receive code 400', async ({ request }) => {
   const response = await request.get('https://shop.tl-academy.ee/api/products/abc')
-  const statusCode = response.status()
   expect(response.status()).toBe(StatusCodes.BAD_REQUEST)
 })
-
-
 
 test('post product with correct data should receive code 201', async ({ request }) => {
   // prepare request body
@@ -85,7 +82,6 @@ test('post product with correct mandatory data and quantity should receive code 
   expect(responseBody.quantity).toBe(25)
   expect(responseBody.available).toBeTruthy()
 })
-
 
 test('failed to create product with missing mandatory name should receive code 400', async ({
   request,
