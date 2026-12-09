@@ -2,7 +2,6 @@ import { expect, test } from '@playwright/test'
 import { Login } from '../../dto/login-dto'
 import { createOrder, fetchJwt, getOrderById } from '../../helpers/api-helper'
 
-
 let loginDto: Login
 export const baseUrl = 'https://backend.tallinn-learning.ee'
 export const loginEndpoint = '/login/student'
@@ -35,8 +34,6 @@ test.describe('Authorization flow', () => {
 
     await getOrderById(request, token, orderId)
   })
-
-
 
   test('should get orders with authorization token', async ({ request }) => {
     const token = await fetchJwt(request, loginDto)
