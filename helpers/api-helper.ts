@@ -19,9 +19,9 @@ export async function createOrder(request: APIRequestContext, jwt: string): Prom
     data: {
       "status": "OPEN",
       "courierId": 0,
-      "customerName": "vladimir",
-      "customerPhone": "55445566",
-      "comment": "hello",
+      "customerName": "monika",
+      "customerPhone": "55006600",
+      "comment": "hey there",
       "id": 0
     },
     headers: {
