@@ -32,4 +32,18 @@ export async function createOrder(request: APIRequestContext, jwt: string): Prom
   const responseBody = await response.json()
   return responseBody.id
 }
-
+export async function getOrderById(
+  request: APIRequestContext,
+  jwt: string,
+  orderId: number,
+): Promise<number> {
+  const response = await request.get(baseUrl + ordersEndpoint + '/' + orderId, {
+    headers: {
+      Authorization: `Bearer ${jwt}`,
+    },
+  })
+  expect(response.status()).toBe(StatusCodes.OK)
+  const responseBody = await response.json()
+  console.log(responseBody)
+  return responseBody.id
+}
